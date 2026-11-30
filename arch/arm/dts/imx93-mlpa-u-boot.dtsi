@@ -1,35 +1,43 @@
 // SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 /*
- * Copyright (C) 2024 PHYTEC Messtechnik GmbH
  * Copyright (C) 2023 PHYTEC Messtechnik GmbH
  * Christoph Stoidner <c.stoidner@phytec.de>
+ * Copyright (C) 2024 PHYTEC Messtechnik GmbH
  *
+ * Product homepage:
+   https://www.phytec.de/produkte/system-on-modules/phycore-imx-91-93/
  */
 
 #include "imx93-u-boot.dtsi"
 
 / {
-
 	/*
-	 * If the u-boot build uses the device tree of a phyCORE-i.MX93 carrier
-	 * board (i.E. imx93-phyboard-segin.dts), then this u-boot.dtsi
-	 * deactivates all carrier board-specific peripherals. This means that
-	 * the resulting SPL and u-boot binary can boot the phyCORE-i.MX 93 module
-	 * on each carrier board.
+	 * The phyCORE-i.MX93 u-boot uses the imx93-phyboard-segin.dts as
+	 * reference, but does only make use of its SoM (phyCORE) contained
+	 * periphery.
 	 */
 	model = "PHYTEC phyCORE-i.MX93";
-
-	wdt-reboot {
-		compatible = "wdt-reboot";
-		wdt = <&wdog3>;
-		bootph-pre-ram;
-		bootph-some-ram;
-	};
 
 	aliases {
 		ethernet0 = &fec;
 		ethernet1 = &eqos;
-		usbgadget0 = &usbg1;
+		usb_gadget0 = &usbg1;
+	};
+
+	bootstd {
+		bootph-verify;
+		compatible = "u-boot,boot-std";
+
+		filename-prefixes = "/", "/boot/";
+		bootdev-order = "mmc0", "mmc1", "ethernet";
+
+		rauc {
+			compatible = "u-boot,distro-rauc";
+		};
+
+		script {
+			compatible = "u-boot,script";
+		};
 	};
 
 	firmware {
@@ -52,16 +60,6 @@
 	bootph-pre-ram;
 };
 
-&{/soc@0/bus@42000000/i2c@42530000/pmic@25} {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&{/soc@0/bus@42000000/i2c@42530000/pmic@25/regulators} {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
 &aips1 {
 	bootph-pre-ram;
 	bootph-all;
@@ -77,17 +75,27 @@
 	bootph-some-ram;
 };
 
+&eqos {
+	status = "disabled";
+};
+
 &iomuxc {
 	bootph-pre-ram;
 	bootph-some-ram;
 };
 
-&eqos {
-	status = "disabled";
-};
-
 &reg_usdhc2_vmmc {
 	u-boot,off-on-delay-us = <20000>;
+	bootph-pre-ram;
+	bootph-some-ram;
+};
+
+&pinctrl_lpi2c3 {
+	bootph-pre-ram;
+	bootph-some-ram;
+};
+
+&pinctrl_pmic {
 	bootph-pre-ram;
 	bootph-some-ram;
 };
@@ -102,6 +110,16 @@
 };
 
 &pinctrl_usdhc1 {
+	bootph-pre-ram;
+	bootph-some-ram;
+};
+
+&pinctrl_usdhc1_100mhz {
+	bootph-pre-ram;
+	bootph-some-ram;
+};
+
+&pinctrl_usdhc1_200mhz {
 	bootph-pre-ram;
 	bootph-some-ram;
 };
@@ -151,22 +169,6 @@
 	bootph-some-ram;
 };
 
-&usbmisc1 {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&usbphynop1 {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&usbotg1 {
-	dr_mode = "peripheral";
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
 &usdhc1 {
 	bootph-pre-ram;
 	bootph-some-ram;
@@ -191,6 +193,21 @@
 &lpi2c3 {
 	bootph-pre-ram;
 	bootph-some-ram;
+
+	pmic@25 {
+		bootph-pre-ram;
+		bootph-some-ram;
+
+		regulators {
+			bootph-pre-ram;
+			bootph-some-ram;
+		};
+	};
+
+	eeprom@50 {
+		bootph-pre-ram;
+		bootph-some-ram;
+	};
 };
 
 &s4muap {
@@ -225,30 +242,4 @@
 &wdog3 {
 	bootph-all;
 	bootph-pre-ram;
-};
-
-&iomuxc {
-	pinctrl_lpi2c3: lpi2c3grp {
-		bootph-pre-ram;
-	};
-
-	pinctrl_pmic: pmicgrp {
-		bootph-pre-ram;
-	};
-};
-
-&lpi2c3 {
-	bootph-pre-ram;
-	bootph-some-ram;
-	status = "okay";
-
-	pmic@25 {
-		bootph-pre-ram;
-		bootph-some-ram;
-
-		regulators {
-			bootph-pre-ram;
-			bootph-some-ram;
-		};
-	};
 };
