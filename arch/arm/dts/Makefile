@@ -966,20 +966,15 @@ dtb-$(CONFIG_ARCH_IMX9) += \
 	imx95-19x19-verdin.dtb \
 	imx95-phyflex-libra-rdk.dtb \
 	imx952-evk.dtb \
+	imx952-frdm.dtb \
 	imx943-orangebox.dtb \
 	imx91-9x9-qsb.dtb \
-	imx91-11x11-evk-spinand.dtb \
-	imx91-11x11-evk-tianma-wvga-panel.dtb \
-	imx93-11x11-evk.dtb \
-	imx93-11x11-evk-pmic-pf0900.dtb \
-	imx93-14x14-evk.dtb \
-	imx93-9x9-qsb.dtb \
-	imx93-9x9-qsb-tianma-wvga-panel.dtb \
+	imx91-11x11-frdm-s.dtb \
+	imx93w-evk.dtb \
+	imx93w-frdm.dtb \
 	imx93-var-som-symphony.dtb \
-	imx93-phyboard-nash.dtb \
-	imx93-phyboard-segin.dtb \
-	imx93-mlpa.dtb \
-	imx95-libra-rdk-fpsc.dtb
+	imx937-evk.dtb \
+	imx937-frdm.dtb
 
 dtb-$(CONFIG_ARCH_IMXRT) += imxrt1020-evk.dtb \
 	imxrt1170-evk.dtb \
