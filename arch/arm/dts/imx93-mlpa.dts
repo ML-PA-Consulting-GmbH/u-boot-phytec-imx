@@ -3,7 +3,7 @@
  * Copyright (C) 2023 PHYTEC Messtechnik GmbH
  * Author: Wadim Egorov <w.egorov@phytec.de>, Christoph Stoidner <c.stoidner@phytec.de>
  *
- * Product homepage:
+ * Product homepage: 
  * phyBOARD-Segin carrier board is reused for the i.MX93 design.
  * https://www.phytec.eu/en/produkte/single-board-computer/phyboard-segin-imx6ul/
  */
@@ -16,6 +16,21 @@
 	model = "ML!PA i.MX93 Board";
 	compatible = "phytec,imx93-phyboard-segin",
 		     "phytec,imx93-phycore-som", "fsl,imx93";
+
+	aliases {
+		ethernet1 = &eqos;
+		gpio0 = &gpio1;
+		gpio1 = &gpio2;
+		gpio2 = &gpio3;
+		gpio3 = &gpio4;
+		i2c0 = &lpi2c1;
+		i2c1 = &lpi2c2;
+		mmc0 = &usdhc1;
+		mmc1 = &usdhc2;
+		rtc0 = &i2c_rtc;
+		rtc1 = &bbnsm_rtc;
+		serial0 = &lpuart1;
+	};
 
 	chosen {
 		stdout-path = &lpuart1;
