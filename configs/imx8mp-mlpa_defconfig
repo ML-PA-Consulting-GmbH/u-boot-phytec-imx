@@ -225,7 +225,7 @@ CONFIG_SPL_ECDSA_MBEDTLS=y
 
 # Deaktivierte Optionen (Sicherheit & Speicherplatz)
 # CONFIG_RSA is not set
-CONFIG_LEGACY_IMAGE_FORMAT=x
+CONFIG_LEGACY_IMAGE_FORMAT=y
 
 
 # Für Ubuntu Core boot.sel (CRC32-Export & Import)
